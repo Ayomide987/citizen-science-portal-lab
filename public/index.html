@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citizen Science Portal Lab — Ayomide Titus Alonge</title>
+<meta name="description" content="Community wildlife reporting portal lab: identification key, community consensus, research-grade criteria and sensitive-species location protection. Synthetic data.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <h1>🌿 Citizen Science Portal Lab</h1>
+  <p class="banner"><strong>Lab — synthetic data.</strong> Fictional observers, records and locations.
+  Nothing here is a real wildlife record. Sensitive species (pangolin, elephant, chimpanzee, grey parrot)
+  always have their locations obscured.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="criteria-h">
+    <h2 id="criteria-h">How a record becomes Research Grade</h2>
+    <ol>
+      <li><strong>Verifiable</strong> — photo evidence, date and location.</li>
+      <li><strong>Wild</strong> — not captive or cultivated.</li>
+      <li><strong>Agreed</strong> — more than 2/3 of identifications name the same species
+          (at least 2 identifications), or an expert verifies it.</li>
+    </ol>
+    <p>Verifiable but not yet agreed = <em>Needs ID</em>. Captive or unverifiable = <em>Casual</em>:
+    kept for learning, never exported as research data.</p>
+  </section>
+
+  <section aria-labelledby="obs-h">
+    <h2 id="obs-h">Observations</h2>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <div id="observations" class="grid"></div>
+  </section>
+
+  <section aria-labelledby="submit-h">
+    <h2 id="submit-h">Report an observation (demo)</h2>
+    <form id="submit-form">
+      <label>Your name <input name="observer" required value="You (demo)"></label>
+      <label>Species
+        <select name="speciesId" id="species-select"></select>
+      </label>
+      <label>Count <input name="count" type="number" min="1" value="1" required></label>
+      <label>Behaviour <select name="behaviour" id="behaviour-select"></select></label>
+      <label>Date <input name="date" type="date" required></label>
+      <label>Latitude <input name="lat" type="number" step="any" value="7.4312"></label>
+      <label>Longitude <input name="lng" type="number" step="any" value="3.9184"></label>
+      <label class="check"><input name="photo" type="checkbox" checked> Photo evidence attached (placeholder)</label>
+      <label class="check"><input name="captive" type="checkbox"> Captive / cultivated</label>
+      <button type="submit">Add observation</button>
+      <p id="form-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="key-h">
+    <h2 id="key-h">Identification help — trait key</h2>
+    <p>Answer what you saw; the key ranks likely species for you to compare. It narrows candidates — it does not identify the animal.</p>
+    <form id="key-form">
+      <label>Group
+        <select name="group"><option value="">Any</option><option>mammal</option><option>bird</option><option>reptile</option></select>
+      </label>
+      <label>Size
+        <select name="size"><option value="">Any</option><option>small</option><option>medium</option><option>large</option></select>
+      </label>
+      <label>Pattern
+        <select name="pattern"><option value="">Any</option><option>plain</option><option>spotted</option><option>scales</option></select>
+      </label>
+      <label>Active at night?
+        <select name="nocturnal"><option value="">Unknown</option><option value="true">Yes</option><option value="false">No</option></select>
+      </label>
+      <button type="submit">Rank candidates</button>
+    </form>
+    <ol id="key-results"></ol>
+  </section>
+
+  <section aria-labelledby="board-h">
+    <h2 id="board-h">Observer leaderboard</h2>
+    <div id="leaderboard"></div>
+    <p><a href="/api/export.csv" download>Download research-grade records (Darwin Core CSV, synthetic)</a></p>
+  </section>
+</main>
+<footer><p>Built by Ayomide Titus Alonge, Ibadan — conservation tech lab. Synthetic data throughout.</p></footer>
+<script src="/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
